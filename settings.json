@@ -1,6 +1,10 @@
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // VSCode project settings file.
 {
+    // make VSCode to understand the project structure
+    // "java.project.sourcePaths": [ "src/main" ],
+    // "java.project.outputPath": "target/classes",
+
     // Java Code Runner settings
     "code-runner.defaultLanguage": "java",
     "code-runner.clearPreviousOutput": true,
