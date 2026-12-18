@@ -1,46 +1,24 @@
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // VSCode project settings file.
 {
-    // make VSCode to understand the project structure
-    // "java.project.sourcePaths": [ "src/main" ],
-    // "java.project.outputPath": "target/classes",
-
-    // Java Code Runner settings
+    // Java Code-Runner settings
     "code-runner.defaultLanguage": "java",
     "code-runner.clearPreviousOutput": true,
-    "code-runner.saveAllFilesBeforeRun": true,
-    "code-runner.runInTerminal": true,  // avoid UTF-8 problem in OUTPUT console on Windows
+    // "code-runner.runInTerminal": true,
+    // 
     "code-runner.executorMap": {
-        // 
-        // "java": "[ ! -d target/resources ] && mkdir -p target/resources; cp -R src/resources target; java @.vscode/launch-coderunner",
-        // "java": "javac Application.java Conditional.java && java Application",
-        "java": ".vscode/code-runner.sh",
-        // "java": "javac *.java && java Application",
+        "java": "bash $workspaceRoot/.vscode/code-runner.sh --run",
         "vmArgs": "-Dfile.encoding=UTF-8"
     },
-    // prevent Java Code Runner from creating tempCodeRunnerFile.java files
-    "code-runner.ignoreSelection": true,
 
     // Java and debug settings
-    // "java.autobuild.enabled": true,
+    "java.compile.nullAnalysis.mode": "disabled",   // prevent pop-up at startup
+    "java.autobuild.enabled": true,                 // compile project on edits
+    // 
     // "java.jdt.ls.vmargs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
-    // "files.encoding": "utf8",
+    "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8",
+    "java.debug.settings.console": "integratedTerminal",
+    "java.debug.settings.showHex": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
     // "java.debug.settings.onBuildFailureProceed": true,
-    // "java.debug.settings.showHex": true,
-    // "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8",
-    // "java.debug.settings.console": "integratedTerminal",
-
-    // Terminal settings, see https://code.visualstudio.com/docs/terminal/profiles
-    "terminal.integrated.defaultProfile.windows": "Bash",
-    "terminal.integrated.profiles.windows": {
-        "Bash": {
-          "path": ["bash"],
-          "args": ["--init-file", "'${workspaceFolder}'/.vscode/launch-terminal.sh"],
-        //   "args": ["--init-file", "~/.profile"],
-          "icon": "terminal-bash",
-        }
-    },
-    // enable terminal scrolling with output
-    "terminal.integrated.gpuAcceleration": "auto",
-    "terminal.integrated.smoothScrolling": false
 }
