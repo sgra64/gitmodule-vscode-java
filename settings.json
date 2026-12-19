@@ -1,14 +1,25 @@
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // VSCode project settings file.
 {
+    "files.exclude": {
+        "**/temp*.java": true   // hide interim temp*.java files
+    },
+    // 
     // Java Code-Runner settings
     "code-runner.defaultLanguage": "java",
     "code-runner.clearPreviousOutput": true,
+    "code-runner.ignoreSelection": true,    // prevent creation of temp*.java files
     // "code-runner.runInTerminal": true,
+    // "code-runner.customCommand": "",
     // 
     "code-runner.executorMap": {
+        // bash must be invocable (on PATH) to launch 'code-runner.sh'
+        // pass args through '.args' file in project directory
         "java": "bash $workspaceRoot/.vscode/code-runner.sh --run",
-        "vmArgs": "-Dfile.encoding=UTF-8"
+        "vmArgs": "-Dfile.encoding=UTF-8",
+        // 
+        // run also when shellscript is open in editor
+        "shellscript": "bash $workspaceRoot/.vscode/code-runner.sh --run",
     },
 
     // Java and debug settings
