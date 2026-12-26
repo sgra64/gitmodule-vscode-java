@@ -1,35 +1,45 @@
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // VSCode project settings file.
 {
-    "files.exclude": {
-        "**/temp*.java": true   // hide interim temp*.java files
-    },
-    // 
     // Java Code-Runner settings
     "code-runner.defaultLanguage": "java",
     "code-runner.clearPreviousOutput": true,
-    "code-runner.ignoreSelection": true,    // prevent creation of temp*.java files
     // "code-runner.runInTerminal": true,
-    // "code-runner.customCommand": "",
     // 
     "code-runner.executorMap": {
-        // bash must be invocable (on PATH) to launch 'code-runner.sh'
-        // pass args through '.args' file in project directory
         "java": "bash $workspaceRoot/.vscode/code-runner.sh --run",
-        "vmArgs": "-Dfile.encoding=UTF-8",
-        // 
-        // run also when shellscript is open in editor
-        "shellscript": "bash $workspaceRoot/.vscode/code-runner.sh --run",
+        "vmArgs": "-Dfile.encoding=UTF-8"
     },
 
     // Java and debug settings
-    "java.compile.nullAnalysis.mode": "disabled",   // prevent pop-up at startup
     "java.autobuild.enabled": true,                 // compile project on edits
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "disabled",   // prevent pop-up at startup
     // 
     // "java.jdt.ls.vmargs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
     "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8",
     "java.debug.settings.console": "integratedTerminal",
     "java.debug.settings.showHex": true,
-    "java.configuration.updateBuildConfiguration": "automatic",
-    // "java.debug.settings.onBuildFailureProceed": true,
+
+    // Database settings
+    "workbench.editor.openSideBySideDirection": "down",
+    "sqltools.results.reuseTabs": "connection",     // show query results in same output window
+    // 
+    "sqltools.connections": [{
+        "name": "FREERIDER_DB",
+        "database": "FREERIDER_DB",
+        "username": "root",
+        "password": "",
+        // "username": "freerider",
+        // "password": "free.ride",
+        "driver": "MySQL",
+        "previewLimit": 50,
+        "server": "localhost",
+        "port": 3306,
+        // 
+        "mysqlOptions": {
+            "authProtocol": "default",
+            "charset": "utf8mb4_general_ci"
+        }
+    }]
 }
